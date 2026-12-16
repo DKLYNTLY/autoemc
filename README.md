@@ -5,6 +5,14 @@ Forge 1.16.5.
 
 <p align="center"><a href="https://www.curseforge.com/minecraft/mc-mods/autoemc">Download on CurseForge</a> · <a href="https://discord.com/invite/mUGHmQxHG8">Discord</a> · <a href="https://github.com/DKLYNTLY/autoemc">GitHub source</a></p>
 
+## What's new in 3.0
+
+AutoEMC 3.0 replaces the old value pipeline with one cheapest-path solver shared by the 1.16.5, 1.20.1 and
+1.21.1 versions. ProjectE and manual values are never changed, tools and catalysts left in the grid are not
+charged, loops cannot inflate values, `minecraft`/`projecte` items are never priced, and a new `filters`
+config section adds item/mod/tag/recipe whitelists and blacklists. ProjectE Integration is now optional.
+New commands: `/autoemc explain <item>` and `/autoemc clear`. See [CHANGELOG.md](CHANGELOG.md).
+
 ## What you can do
 
 - Fill missing ProjectE EMC values for Forge 1.16.5.

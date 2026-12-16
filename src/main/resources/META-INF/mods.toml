@@ -1,17 +1,16 @@
 modLoader="javafml"
 loaderVersion="[36,)"
 license="MIT"
-issueTrackerURL="https://github.com/yourname/autoemc/issues"
+issueTrackerURL="https://github.com/DKLYNTLY/autoemc/issues"
 
 [[mods]]
 modId="autoemc"
 version="${mod_version}"
 displayName="AutoEMC"
-authors="you"
+authors="dklyntly"
 description='''
-Automatically assigns a generated EMC value (based on rarity, stack size and
-durability) to any item that ProjectE did not manage to give a value to
-through its normal recipe-based mapping.
+Automatically derives EMC values for ProjectE items that are missing values,
+using the cheapest loaded recipe chain first and safe estimates afterward.
 '''
 
 [[dependencies.autoemc]]
@@ -37,7 +36,7 @@ side="BOTH"
 
 [[dependencies.autoemc]]
 modId="projecteintegration"
-mandatory=true
+mandatory=false
 versionRange="[4.6.1,)"
 ordering="AFTER"
 side="BOTH"
