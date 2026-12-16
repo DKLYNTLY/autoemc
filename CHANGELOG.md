@@ -3,6 +3,15 @@
 The whole value calculation was rewritten. Every version now uses the same engine
 (`com.dklyntly.autoemc.core`), so all three behave the same way.
 
+## ProjectE Integration values
+- **Crops and seeds no longer all priced at 16.** The bundled defaults carried Pam's HarvestCraft's
+  `#forge:crops=16` and `#forge:seeds=16`. ProjectE Integration removed those in 8.1.2 because they leaked onto
+  other mods' crops and seeds; AutoEMC now applies those two broad tags only when Pam's crops is installed.
+- **Narrower baseline tags win.** When an item matches several baseline tags, the most specific one is used
+  (`#forge:crops/rice=1` over `#forge:crops=16`); equally specific tags still take the higher value.
+- **Cobalt ingots** in the bundled defaults file now use ProjectE Integration's current 412 instead of 4096,
+  matching the config default.
+
 ## Fixed
 - **EMC far too high / runaway values (#1, #6).** The old pipeline raised values over many passes and gave
   every item whose id contained words like `chaos`, `infin` or `creative` a random value between 1 trillion

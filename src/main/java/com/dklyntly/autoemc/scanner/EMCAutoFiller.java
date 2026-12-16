@@ -1819,10 +1819,15 @@ public class EMCAutoFiller {
             }
 
             Long best = null;
+            int bestDepth = -1;
+            boolean pamCropsLoaded = net.minecraftforge.fml.ModList.get().isLoaded("pamhc2crops");
             for (ResourceLocation tag : stack.getItem().getTags()) {
                 Long value = tagValues.get(tag);
-                if (value != null && (best == null || value.longValue() > best.longValue())) {
+                if (value == null || com.dklyntly.autoemc.core.BaselinePrecedence.pamOnlyTag(tag.getNamespace(), tag.getPath(), pamCropsLoaded)) continue;
+                int depth = com.dklyntly.autoemc.core.BaselinePrecedence.depth(tag.getPath());
+                if (com.dklyntly.autoemc.core.BaselinePrecedence.replaces(best, bestDepth, value.longValue(), depth)) {
                     best = value;
+                    bestDepth = depth;
                 }
             }
             return best;
