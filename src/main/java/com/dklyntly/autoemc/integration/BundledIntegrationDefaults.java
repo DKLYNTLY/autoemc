@@ -8,7 +8,7 @@ public final class BundledIntegrationDefaults {
     private BundledIntegrationDefaults() {}
     public static List<String> baselines() {
         try (InputStream stream = BundledIntegrationDefaults.class.getClassLoader().getResourceAsStream(
-                "assets/autoemc/integration/baselines-8.3.1.json")) {
+                "assets/autoemc/integration/baselines-8.4.0.json")) {
             if (stream == null) throw new IOException("Missing integration baselines");
             List<String> result = new ArrayList<>();
             JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonArray()

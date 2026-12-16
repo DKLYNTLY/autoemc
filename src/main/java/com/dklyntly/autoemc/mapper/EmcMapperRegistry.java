@@ -9,7 +9,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class EmcMapperRegistry {
-    // 1.21.1 uses IntegrationBridge's exact 8.3.1 data, never the legacy mixed-version dumps.
+    // 1.21.1 uses IntegrationBridge's exact 8.4.0 data, never the legacy mixed-version dumps.
     private static final List<EmcMapper> MAPPERS = List.of();
 
     private EmcMapperRegistry() {

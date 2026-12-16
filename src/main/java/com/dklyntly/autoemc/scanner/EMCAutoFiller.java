@@ -1020,13 +1020,13 @@ public class EMCAutoFiller {
             if (conversion.phase == EmcConversion.Phase.AFTER) {
                 if (seedValue <= 0L) generated.remove(key);
                 else setGenerated(key, seedValue);
-                provenance.put(key, "ProjectE Integration 8.3.1 value (after mapping) = " + seedValue);
+                provenance.put(key, "ProjectE Integration 8.4.0 value (after mapping) = " + seedValue);
                 return;
             }
             if (seedValue == 0L) {
                 missing.remove(key); anchors.put(key, 0L); seeds.remove(key);
             } else if (!seeds.containsKey(key) || !seeds.get(key).fixed) {
-                seeds.put(key, new EmcSolver.Seed(TIER_EXACT, seedValue, "ProjectE Integration 8.3.1 baseline", true));
+                seeds.put(key, new EmcSolver.Seed(TIER_EXACT, seedValue, "ProjectE Integration 8.4.0 baseline", true));
             }
         }
 
@@ -1903,10 +1903,14 @@ public class EMCAutoFiller {
             }
 
             Long best = null;
+            int bestDepth = -1;
             for (TagKey<Item> tagKey : stack.getTags().toList()) {
                 Long value = tagValues.get(tagKey.location());
-                if (value != null && (best == null || value.longValue() > best.longValue())) {
+                if (value == null) continue;
+                int depth = com.dklyntly.autoemc.core.BaselinePrecedence.depth(tagKey.location().getPath());
+                if (com.dklyntly.autoemc.core.BaselinePrecedence.replaces(best, bestDepth, value.longValue(), depth)) {
                     best = value;
+                    bestDepth = depth;
                 }
             }
             return best;

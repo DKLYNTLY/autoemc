@@ -6,10 +6,10 @@ import java.util.*;
 import java.util.zip.*;
 import org.objectweb.asm.*;
 
-/** Exact, licensed 8.3.1 code, isolated from companion classes and mod discovery. */
+/** Exact, licensed 8.4.0 code, isolated from companion classes and mod discovery. */
 public final class IntegrationArchive extends ClassLoader {
-    public static final String RESOURCE = "assets/autoemc/integration/projecteintegration-8.3.1.jar";
-    public static final String SHA256 = "e3c3bbfb4cf284aa639a87370cd3b02fdfb20729dae9aaacd9a439382cced951";
+    public static final String RESOURCE = "assets/autoemc/integration/projecteintegration-8.4.0.jar";
+    public static final String SHA256 = "PENDING_SHA256_OF_OFFICIAL_8_4_0_JAR";
     private static final String PREFIX = "com.tagnumelite.projecteintegration.";
     public record Mapper(String className, List<String> requiredMods, boolean custom, int priority) {}
     private final Map<String, byte[]> entries = new TreeMap<>();
@@ -26,7 +26,7 @@ public final class IntegrationArchive extends ClassLoader {
                     if (!entry.isDirectory()) entries.put(entry.getName(), zip.readAllBytes());
                 }
             }
-        } catch (Exception e) { throw new IllegalStateException("Cannot open ProjectE Integration 8.3.1", e); }
+        } catch (Exception e) { throw new IllegalStateException("Cannot open ProjectE Integration 8.4.0", e); }
     }
 
     public Map<String, byte[]> resources() { return Collections.unmodifiableMap(entries); }

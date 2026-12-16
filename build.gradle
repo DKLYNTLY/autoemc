@@ -124,7 +124,7 @@ dependencies {
     implementation 'curse.maven:projecte-226410:6611984'
     if (project.hasProperty('releaseJar')) runtimeOnly files("build/libs/${mod_id}-${mod_version}.jar")
     if (project.hasProperty('withProjectEIntegration')) {
-        runtimeOnly files('src/main/resources/assets/autoemc/integration/projecteintegration-8.3.1.jar')
+        runtimeOnly files('src/main/resources/assets/autoemc/integration/projecteintegration-8.4.0.jar')
     }
     if (project.hasProperty('fixtureMods')) {
         runtimeOnly 'curse.maven:farmers-delight-398521:6154807'

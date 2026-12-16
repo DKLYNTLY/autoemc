@@ -3,6 +3,15 @@
 The whole value calculation was rewritten. Every version now uses the same engine
 (`com.dklyntly.autoemc.core`), so all three behave the same way.
 
+## ProjectE Integration values
+- **1.21.1: bundled ProjectE Integration updated from 8.3.1 to 8.4.0.** This adds its Astral Sorcery, Elemental
+  Craft and Alchemistry mappers and their default values (rock crystal 256, celestial crystal 512, aquamarine
+  128, marble 32, infused wood 32, lithium ingot 312, inert crystal 8). As before, each recipe is captured on its
+  own, so a mapper that breaks against a newer mod version (the cause of ProjectE Integration's "all EMC wiped"
+  reports with Create 6.0.8, Psi and Ice and Fire CE) only skips that recipe.
+- **Narrower baseline tags win.** When an item matches several baseline tags, the most specific one is used
+  (`#c:crops/rice=1` over `#c:crops=16`); equally specific tags still take the higher value.
+
 ## Fixed
 - **EMC far too high / runaway values (#1, #6).** The old pipeline raised values over many passes and gave
   every item whose id contained words like `chaos`, `infin` or `creative` a random value between 1 trillion

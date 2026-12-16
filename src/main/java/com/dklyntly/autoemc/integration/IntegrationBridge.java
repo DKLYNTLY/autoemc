@@ -34,6 +34,7 @@ public final class IntegrationBridge {
         Map<String, String> coverage = new TreeMap<>();
         Set<String> handled = new HashSet<>();
         Set<String> rejectedOutputs = new HashSet<>();
+        // Namespace and mapper ids keep their 8.3.1-era names so stored ownership records stay valid.
         NSSFake.setCurrentNamespace("autoemc_831");
         try {
             for (var descriptor : archive.mappers()) {
@@ -55,7 +56,7 @@ public final class IntegrationBridge {
                                 if (successful) { capture.append(transaction, className); count++; }
                                 else {
                                     failures++;
-                                    AutoEMC.LOGGER.warn("Skipped integration {} recipe #{}: upstream 8.3.1 mapper declined it", className, count + failures);
+                                    AutoEMC.LOGGER.warn("Skipped integration {} recipe #{}: upstream 8.4.0 mapper declined it", className, count + failures);
                                 }
                             } catch (ReflectiveOperationException | RuntimeException | LinkageError error) { failures++; diagnostic(className, error); }
                         }
@@ -74,7 +75,7 @@ public final class IntegrationBridge {
                                 } else {
                                     failures++;
                                     rejectOutput(recipe, server, rejectedOutputs);
-                                    AutoEMC.LOGGER.warn("Skipped integration {} recipe {}: upstream 8.3.1 mapper declined it", className, recipe.id());
+                                    AutoEMC.LOGGER.warn("Skipped integration {} recipe {}: upstream 8.4.0 mapper declined it", className, recipe.id());
                                 }
                             } catch (RuntimeException | LinkageError error) {
                                 failures++; rejectOutput(recipe, server, rejectedOutputs); diagnostic(className + "/" + recipe.id(), error);
@@ -104,7 +105,7 @@ public final class IntegrationBridge {
                             values.conversions().forEach(c -> capture.customConversion(c, true));
                             file.groups().values().forEach(group -> group.conversions().forEach(c -> capture.customConversion(c, false)));
                         }
-                        coverage.put(path, "loaded exact 8.3.1 data");
+                        coverage.put(path, "loaded exact 8.4.0 data");
                     } catch (RuntimeException error) { coverage.put(path, "unavailable: " + error.getMessage()); diagnostic(path, error); }
                 });
             }
