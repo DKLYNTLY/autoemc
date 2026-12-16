@@ -1,10 +1,10 @@
-# ProjectE Integration 8.3.1 coverage
+﻿# ProjectE Integration 8.4.0 coverage
 
 Generated from the SHA-256 verified original artifact by IntegrationArchiveTest. Every listed class is available to the private adapter; generic recipe scanning is not counted as mapper support.
 
-Reference: upstream v8.3.1, commit 9af85b7fb87627a820539b0419c1ad03ad6001f7. Artifact SHA-256: e3c3bbfb4cf284aa639a87370cd3b02fdfb20729dae9aaacd9a439382cced951. The original implementation is executed without registering its mod entry point; its MIT license is included in the release.
+Reference: upstream v8.4.0, commit d3f36579b86e2e3e0cca5883ef5aef1e33d37fe2. Artifact SHA-256: d8cac7f5d085506146dcb4266c3bc386ce60862807113e01300ed28580bac217. The original implementation is executed without registering its mod entry point; its MIT license is included in the release.
 
-Implementation inventory: 111 dedicated mappers, including both custom Industrial Upgrade recipe enumerators outside the Minecraft recipe manager. Target checks precede class loading. Each recipe captures conversions transactionally; rejected or broken recipes do not contribute partial conversions. Exact generated mapping resources and their before/after phases are loaded from the same artifact.
+Implementation inventory: 130 dedicated mappers, including both custom Industrial Upgrade recipe enumerators outside the Minecraft recipe manager. Target checks precede class loading. Each recipe captures conversions transactionally; rejected or broken recipes do not contribute partial conversions. Exact generated mapping resources and their before/after phases are loaded from the same artifact.
 
 Validation status below distinguishes included implementations from live-tested implementations. Presence in this checklist does not establish runtime parity for an unavailable mod. Successful scans also save actual outcomes to config/autoemc/integration-coverage.json.
 
@@ -15,6 +15,13 @@ Validation status below distinguishes included implementations from live-tested 
 | ActuallyAdditionsAddon | AAFermentingMapper | Recipe manager | actuallyadditions | Included; live test pending |
 | ActuallyAdditionsAddon | AALaserMapper | Recipe manager | actuallyadditions | Included; live test pending |
 | ActuallyAdditionsAddon | AAPressingMapper | Recipe manager | actuallyadditions | Included; live test pending |
+| AlchemistryAddon | AlchemistryAtomizerMapper | Recipe manager | alchemistry | Included; live test pending |
+| AlchemistryAddon | AlchemistryCombinerMapper | Recipe manager | alchemistry | Included; live test pending |
+| AlchemistryAddon | AlchemistryCompactorMapper | Recipe manager | alchemistry | Included; live test pending |
+| AlchemistryAddon | AlchemistryDissolverMapper | Recipe manager | alchemistry | Included; live test pending |
+| AlchemistryAddon | AlchemistryFissionMapper | Recipe manager | alchemistry | Included; live test pending |
+| AlchemistryAddon | AlchemistryFusionMapper | Recipe manager | alchemistry | Included; live test pending |
+| AlchemistryAddon | AlchemistryLiquifierMapper | Recipe manager | alchemistry | Included; live test pending |
 | AppliedEnergisticsAddon | AEChargerMapper | Recipe manager | ae2 | Included; live test pending |
 | AppliedEnergisticsAddon | AEInscriberMapper | Recipe manager | ae2 | Included; live test pending |
 | AppliedEnergisticsAddon | AETransformMapper | Recipe manager | ae2 | Included; live test pending |
@@ -22,6 +29,10 @@ Validation status below distinguishes included implementations from live-tested 
 | ArsNouveauAddon | ANEnchantingApparatusMapper | Recipe manager | ars_nouveau | Included; live test pending |
 | ArsNouveauAddon | ANGlyphMapper | Recipe manager | ars_nouveau | Included; live test pending |
 | ArsNouveauAddon | ANImbuementMapper | Recipe manager | ars_nouveau | Included; live test pending |
+| AstralSorceryAddon | ASAltarMapper | Recipe manager | astralsorcery | Included; live test pending |
+| AstralSorceryAddon | ASFocalTransmutationMapper | Recipe manager | astralsorcery | Included; live test pending |
+| AstralSorceryAddon | ASInfusionMapper | Recipe manager | astralsorcery | Included; live test pending |
+| AstralSorceryAddon | ASLightwellMapper | Recipe manager | astralsorcery | Included; live test pending |
 | ChippedAddon | ChippedWorkbenchMapper | Recipe manager | chipped | Included; live test pending |
 | CorailWoodcutterAddon | CWWoodcuttingMapper | Recipe manager | corail_woodcutter | Live server passed |
 | CreateAddon | CreateBasinMapper | Recipe manager | create | Included; live test pending |
@@ -41,6 +52,14 @@ Validation status below distinguishes included implementations from live-tested 
 | CustomMachineryAddon | CMCraftMapper | Recipe manager | custommachinery | Included; live test pending |
 | CustomMachineryAddon | CMMachineMapper | Recipe manager | custommachinery | Included; live test pending |
 | DraconicEvolutionAddon | DEFusionMapper | Recipe manager | draconicevolution | Included; live test pending |
+| ElementalCraftAddon | ECBindingMapper | Recipe manager | elementalcraft | Included; live test pending |
+| ElementalCraftAddon | ECCrystallizationMapper | Recipe manager | elementalcraft | Included; live test pending |
+| ElementalCraftAddon | ECGrindingMapper | Recipe manager | elementalcraft | Included; live test pending |
+| ElementalCraftAddon | ECInfusionMapper | Recipe manager | elementalcraft | Included; live test pending |
+| ElementalCraftAddon | ECInscriptionMapper | Recipe manager | elementalcraft | Included; live test pending |
+| ElementalCraftAddon | ECPureInfusionMapper | Recipe manager | elementalcraft | Included; live test pending |
+| ElementalCraftAddon | ECSawingMapper | Recipe manager | elementalcraft | Included; live test pending |
+| ElementalCraftAddon | ECSpellCraftMapper | Recipe manager | elementalcraft | Included; live test pending |
 | EnderIOAddon | EIOAlloySmeltingMapper | Recipe manager | enderio | Included; live test pending |
 | EnderIOAddon | EIOFermentingMapper | Recipe manager | enderio | Included; live test pending |
 | EnderIOAddon | EIOPaintingMapper | Recipe manager | enderio | Included; live test pending |
@@ -126,10 +145,13 @@ Validation status below distinguishes included implementations from live-tested 
 
 - [x] Included: data/actuallyadditions/pe_custom_conversions/actuallyadditions_default.json
 - [x] Included: data/ae2/pe_custom_conversions/ae2_default.json
+- [x] Included: data/alchemistry/pe_custom_conversions/alchemistry_default.json
 - [x] Included: data/allthemodium/pe_custom_conversions/allthemodium_default.json
 - [x] Included: data/ars_nouveau/pe_custom_conversions/ars_nouveau_default.json
+- [x] Included: data/astralsorcery/pe_custom_conversions/astralsorcery_default.json
 - [x] Included: data/blue_skies/pe_custom_conversions/blue_skies_default.json
 - [x] Included: data/draconicevolution/pe_custom_conversions/draconicevolution_default.json
+- [x] Included: data/elementalcraft/pe_custom_conversions/elementalcraft_default.json
 - [x] Included: data/enderio/pe_custom_conversions/enderio_default.json
 - [x] Included: data/evilcraft/pe_custom_conversions/evilcraft_default.json
 - [x] Included: data/farmersdelight/pe_custom_conversions/farmersdelight_default.json
@@ -147,6 +169,6 @@ Validation status below distinguishes included implementations from live-tested 
 - [x] Included: data/projecteintegration/pe_custom_conversions/pei_fluids.json
 - [x] Included: data/projecteintegration/pe_custom_conversions/pei_metals.json
 
-The item/tag fallback list contains 168 exact 8.3.1 assignments. Fluid values remain normalized graph nodes, with millibucket quantities and exact fractional intermediate costs; fluid/fake group entries are never written as custom item EMC.
+The item/tag fallback list contains 175 exact 8.4.0 assignments. Fluid values remain normalized graph nodes, with millibucket quantities and exact fractional intermediate costs; fluid/fake group entries are never written as custom item EMC.
 
 Shared fixtures exercise quantities, ingredient alternatives, summed output groups, components, millibuckets, signed returned-item credits, catalysts, subunit arithmetic and overflow. These fixtures do not replace per-mod machine parity tests. See validation.md for recorded runs and remaining scenarios.

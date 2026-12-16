@@ -1,5 +1,6 @@
 param([string]$Inventory = 'build/reports/autoemc/inventory.json')
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Split-Path -Parent $PSScriptRoot
 $mappers = Get-Content -LiteralPath (Join-Path $root $Inventory) -Raw | ConvertFrom-Json
 $lines = [System.Collections.Generic.List[string]]::new()
@@ -7,9 +8,9 @@ $lines.Add('# ProjectE Integration 8.4.0 coverage')
 $lines.Add('')
 $lines.Add('Generated from the SHA-256 verified original artifact by IntegrationArchiveTest. Every listed class is available to the private adapter; generic recipe scanning is not counted as mapper support.')
 $lines.Add('')
-$lines.Add('Reference: upstream v8.4.0, commit d3f36579b86e2e3e0cca5883ef5aef1e33d37fe2. Artifact SHA-256: PENDING_SHA256_OF_OFFICIAL_8_4_0_JAR. The original implementation is executed without registering its mod entry point; its MIT license is included in the release.')
+$lines.Add('Reference: upstream v8.4.0, commit d3f36579b86e2e3e0cca5883ef5aef1e33d37fe2. Artifact SHA-256: d8cac7f5d085506146dcb4266c3bc386ce60862807113e01300ed28580bac217. The original implementation is executed without registering its mod entry point; its MIT license is included in the release.')
 $lines.Add('')
-$lines.Add('Implementation inventory: PENDING_MAPPER_COUNT dedicated mappers, including both custom Industrial Upgrade recipe enumerators outside the Minecraft recipe manager. Target checks precede class loading. Each recipe captures conversions transactionally; rejected or broken recipes do not contribute partial conversions. Exact generated mapping resources and their before/after phases are loaded from the same artifact.')
+$lines.Add('Implementation inventory: 130 dedicated mappers, including both custom Industrial Upgrade recipe enumerators outside the Minecraft recipe manager. Target checks precede class loading. Each recipe captures conversions transactionally; rejected or broken recipes do not contribute partial conversions. Exact generated mapping resources and their before/after phases are loaded from the same artifact.')
 $lines.Add('')
 $lines.Add('Validation status below distinguishes included implementations from live-tested implementations. Presence in this checklist does not establish runtime parity for an unavailable mod. Successful scans also save actual outcomes to config/autoemc/integration-coverage.json.')
 $lines.Add('')

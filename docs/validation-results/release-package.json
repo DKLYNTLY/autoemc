@@ -1,0 +1,9 @@
+﻿{
+    "passed":  true,
+    "artifact":  "build/libs/autoemc-3.0.0.jar",
+    "sha256":  "ad27d5317d81cc2f37faf43c54b6bc98686eb8ee3187ee66f779c1f04b98eb80",
+    "embedded840Sha256":  "d8cac7f5d085506146dcb4266c3bc386ce60862807113e01300ed28580bac217",
+    "companionOptional":  true,
+    "smokeClasses":  0,
+    "upstreamLicenseIncluded":  true
+}

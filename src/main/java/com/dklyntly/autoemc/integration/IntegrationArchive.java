@@ -9,7 +9,7 @@ import org.objectweb.asm.*;
 /** Exact, licensed 8.4.0 code, isolated from companion classes and mod discovery. */
 public final class IntegrationArchive extends ClassLoader {
     public static final String RESOURCE = "assets/autoemc/integration/projecteintegration-8.4.0.jar";
-    public static final String SHA256 = "PENDING_SHA256_OF_OFFICIAL_8_4_0_JAR";
+    public static final String SHA256 = "d8cac7f5d085506146dcb4266c3bc386ce60862807113e01300ed28580bac217";
     private static final String PREFIX = "com.tagnumelite.projecteintegration.";
     public record Mapper(String className, List<String> requiredMods, boolean custom, int priority) {}
     private final Map<String, byte[]> entries = new TreeMap<>();

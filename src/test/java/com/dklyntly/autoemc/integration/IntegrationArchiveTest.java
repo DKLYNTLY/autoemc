@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class IntegrationArchiveTest {
     @Test void fullArchiveIsVerifiedAndIndexedWithoutLoadingOptionalMods() throws Exception {
         IntegrationArchive archive = new IntegrationArchive(); var mappers = archive.mappers();
-        assertEquals(PENDING_MAPPER_COUNT, mappers.size(), "All upstream mapper annotations must be indexed");
+        assertEquals(130, mappers.size(), "All upstream mapper annotations must be indexed");
         var report = java.nio.file.Path.of("build/reports/autoemc/inventory.json");
         java.nio.file.Files.createDirectories(report.getParent());
         java.nio.file.Files.writeString(report, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(mappers));
