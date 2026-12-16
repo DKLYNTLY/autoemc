@@ -112,8 +112,21 @@ public final class ServerSmokeChecks {
                 requested = true; server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "autoemc rescan");
             }
             else if (phase == 1 && complete(state)) {
-                check(CustomEmcFileWriter.readGeneratedValues().size() > 0, "generated ownership persisted");
-                check(!CustomEmcFileWriter.readGeneratedValues().containsKey("minecraft:diamond"), "diamond not claimed");
+                // 3.0: items in protectedNamespaces (vanilla and ProjectE by default) are never priced.
+                // With no other mod present, zero generated values and zero ownership records is the correct result;
+                // whenever a non-protected mod adds items, at least one value must be persisted.
+                Set<String> protectedNs = new HashSet<>();
+                for (String ns : AutoEMCConfig.COMMON.protectedNamespaces.get()) protectedNs.add(ns.trim().toLowerCase(Locale.ROOT));
+                boolean priceableModPresent = net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet().stream()
+                        .anyMatch(id -> !protectedNs.contains(id.getNamespace()));
+                Map<String, Long> generated = CustomEmcFileWriter.readGeneratedValues();
+                check(generated.keySet().stream().noneMatch(key -> protectedNs.contains(namespaceOf(key))), "no protected-namespace item claimed: " + generated.keySet());
+                check(CustomEmcFileWriter.readCustomValues().keySet().stream().noneMatch(key -> protectedNs.contains(namespaceOf(key))),
+                        "no protected-namespace item written to custom_emc.json");
+                if (priceableModPresent) check(generated.size() > 0, "generated ownership persisted");
+                else check(generated.isEmpty() && JsonParser.parseString(Files.readString(state)).getAsJsonObject().get("writtenEntries").getAsLong() == 0L,
+                        "nothing priceable: zero generated values and ownership records");
+                check(!generated.containsKey("minecraft:diamond"), "diamond not claimed");
                 scanStarted = System.currentTimeMillis(); remapped = false; reload(); phase = 2;
             } else if (phase == 2 && remapped && ticks % 10 == 0) {
                 for (var anchor : anchors.entrySet()) check(IEMCProxy.INSTANCE.getValue(anchor.getKey()) == anchor.getValue(), "external value preserved: " + anchor.getKey()
@@ -181,6 +194,12 @@ public final class ServerSmokeChecks {
             check((Long) customize.invoke(instance, stack) == 777L && (Long) ordinary.invoke(instance, stack) == 777L, "customized baseline survives companion deferral");
         } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
         finally { AutoEMCConfig.COMMON.projectEIntegrationBaselines.set(prior); }
+    }
+    /** Namespace of a plain item id; tag, fluid and component-keyed entries have none. */
+    private static String namespaceOf(String key) {
+        if (key.startsWith("{") || key.startsWith("#") || key.startsWith("@")) return "";
+        int colon = key.indexOf(':');
+        return colon < 0 ? "" : key.substring(0, colon).toLowerCase(Locale.ROOT);
     }
     private static void check(boolean condition, String label) { if (!condition) throw new AssertionError(label); }
 }

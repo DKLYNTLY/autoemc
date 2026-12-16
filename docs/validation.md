@@ -21,7 +21,8 @@ Each automated scenario starts/restarts a dedicated world, forces a rescan, snap
 | Farmer's Delight + Corail Woodcutter, no companion, including failure guards | Passed | 1,530 | [result](validation-results/machines-standalone.json), `.cache/server-final-identity-standalone.log` |
 | Same two machine mods + companion | Passed | 1,630 | [result](validation-results/machines-companion.json), `.cache/server-final-machines-companion.log` |
 | AutoEMC 3.0.0: same two machine mods + companion 8.4.0 (official jar, SHA-256 d8cac7f5…bac217), including failure guards | Passed | 1,630 | [result](validation-results/machines-companion-8.4.0.json); 8 AutoEMC entries written |
-| AutoEMC 3.0.0: ProjectE alone / ProjectE + companion 8.4.0 (vanilla items only) | Fails the harness's "generated ownership persisted" check | 1,439 | Expected under 3.0's default `protectedNamespaces = minecraft`: vanilla has nothing for AutoEMC to price. Also fails on the 3.0 base with 8.3.1, so this is unrelated to 8.4.0; the harness needs a 3.0 update. |
+| AutoEMC 3.0.0: ProjectE alone, vanilla items only, including failure guards | Passed | 1,466 | [result](validation-results/vanilla-standalone-3.0.json); 0 AutoEMC values, as expected: vanilla and ProjectE are in `protectedNamespaces` |
+| AutoEMC 3.0.0: ProjectE + companion 8.4.0, vanilla items only, including failure guards | Passed | 1,466 | [result](validation-results/vanilla-companion-8.4.0.json); 0 AutoEMC values, as expected |
 | Industrial Upgrade custom item/fluid recipes, no companion | Passed | 1,540 | [result](validation-results/industrial-upgrade.json), `.cache/server-custom-smoke-v2.log` |
 
 Pinned fixture artifacts match upstream's dependency selections: Farmer's Delight Curse file 6154807, Corail Woodcutter 5749639, Industrial Upgrade 7538250. They are development-only runtime dependencies enabled by explicit Gradle flags.
@@ -46,7 +47,7 @@ gradlew runServer -PsmokeTest -PcustomFixtureMods --no-configuration-cache
 gradlew runServer -PreleaseJar --no-configuration-cache
 ```
 
-Automated worlds self-stop and save `smoke-result.json`. The release-JAR profile has no test helper: after startup, use `reload`, wait for AutoEMC completion, then `stop`. Add `-PwithProjectEIntegration` to check its packaged companion configuration. Test worlds live in separate `run-smoke-*`/`run-release-*` directories and do not touch the user's original `run` directory.
+Automated worlds self-stop and save `smoke-result.json`. Phase 1 never accepts a value or ownership record for an item in `protectedNamespaces` (vanilla and ProjectE by default). It requires at least one persisted AutoEMC value whenever a non-protected mod adds items. When no such mod is present, it requires zero generated values and zero ownership records. The release-JAR profile has no test helper: after startup, use `reload`, wait for AutoEMC completion, then `stop`. Add `-PwithProjectEIntegration` to check its packaged companion configuration. Test worlds live in separate `run-smoke-*`/`run-release-*` directories and do not touch the user's original `run` directory.
 
 ## Remaining validation
 
