@@ -1,5 +1,7 @@
 package com.dklyntly.autoemc;
 
+import com.dklyntly.autoemc.config.AutoEMCConfig;
+import com.dklyntly.autoemc.scanner.EMCAutoFiller;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;

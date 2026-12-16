@@ -1,0 +1,443 @@
+﻿[
+    {
+        "group":  "data_actuallyadditions_pe_custom_conversions_actuallyadditions_default",
+        "output":  "actuallyadditions:water_bowl",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:bowl",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_ae2_pe_custom_conversions_ae2_default",
+        "output":  "ae2:certus_quartz_crystal",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "ae2:certus_crystal_seed",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_ae2_pe_custom_conversions_ae2_default",
+        "output":  "ae2:charged_certus_quartz_crystal",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "ae2:certus_quartz_crystal",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_ae2_pe_custom_conversions_ae2_default",
+        "output":  "ae2:fluix_crystal",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "ae2:fluix_crystal_seed",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_ae2_pe_custom_conversions_ae2_default",
+        "output":  "ae2:fluix_dust",
+        "count":  2,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "ae2:charged_certus_quartz_crystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "tag",
+                                "id":  "forge:dusts/redstone",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:quartz",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_appliedenergistics2_pe_custom_conversions_appliedenergistics2_default",
+        "output":  "appliedenergistics2:charged_certus_quartz_crystal",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "appliedenergistics2:certus_quartz_crystal",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_appliedenergistics2_pe_custom_conversions_appliedenergistics2_default",
+        "output":  "appliedenergistics2:fluix_crystal",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "appliedenergistics2:fluix_crystal_seed",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_appliedenergistics2_pe_custom_conversions_appliedenergistics2_default",
+        "output":  "appliedenergistics2:fluix_crystal",
+        "count":  2,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "appliedenergistics2:charged_certus_quartz_crystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "tag",
+                                "id":  "forge:dusts/redstone",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:quartz",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_appliedenergistics2_pe_custom_conversions_appliedenergistics2_default",
+        "output":  "appliedenergistics2:purified_certus_quartz_crystal",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "appliedenergistics2:certus_crystal_seed",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_appliedenergistics2_pe_custom_conversions_appliedenergistics2_default",
+        "output":  "minecraft:quartz",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "appliedenergistics2:nether_quartz_seed",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_ars_nouveau_pe_custom_conversions_ars_nouveau_default",
+        "output":  "ars_nouveau:drygmy_shard",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "ars_nouveau:wilden_horn",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_ars_nouveau_pe_custom_conversions_ars_nouveau_default",
+        "output":  "ars_nouveau:magebloom",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "ars_nouveau:magebloom_crop",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_ars_nouveau_pe_custom_conversions_ars_nouveau_default",
+        "output":  "ars_nouveau:starbuncle_shards",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:gold_nugget",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_astralsorcery_pe_custom_conversions_astralsorcery_default",
+        "output":  "astralsorcery:starmetal_ingot",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:iron_ingot",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_create_pe_custom_conversions_create_default",
+        "output":  "create:blaze_burner",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:blaze_powder",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "create:empty_blaze_burner",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_elementalcraft_pe_custom_conversions_elementalcraft_default",
+        "output":  "elementalcraft:crude_air_gem",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:aircrystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:air_shard",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_elementalcraft_pe_custom_conversions_elementalcraft_default",
+        "output":  "elementalcraft:crude_earth_gem",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:aircrystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:air_shard",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_elementalcraft_pe_custom_conversions_elementalcraft_default",
+        "output":  "elementalcraft:crude_fire_gem",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:aircrystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:air_shard",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_elementalcraft_pe_custom_conversions_elementalcraft_default",
+        "output":  "elementalcraft:crude_water_gem",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:aircrystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:air_shard",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_elementalcraft_pe_custom_conversions_elementalcraft_default",
+        "output":  "elementalcraft:fine_air_gem",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:aircrystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:air_shard",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_elementalcraft_pe_custom_conversions_elementalcraft_default",
+        "output":  "elementalcraft:fine_earth_gem",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:aircrystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:air_shard",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_elementalcraft_pe_custom_conversions_elementalcraft_default",
+        "output":  "elementalcraft:fine_fire_gem",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:aircrystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:air_shard",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_elementalcraft_pe_custom_conversions_elementalcraft_default",
+        "output":  "elementalcraft:fine_water_gem",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:aircrystal",
+                                "count":  1
+                            },
+                            {
+                                "type":  "item",
+                                "id":  "elementalcraft:air_shard",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_enderio_pe_custom_conversions_enderio_default",
+        "output":  "enderio:silicon",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:sand",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_evilcraft_pe_custom_conversions_evilcraft_default",
+        "output":  "evilcraft:dark_gem_crushed",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "evilcraft:dark_gem",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_industrialupgrade_pe_custom_conversions_industrialupgrade_default",
+        "output":  "industrialupgrade:itemdust/coal_dust",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:coal",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_industrialupgrade_pe_custom_conversions_industrialupgrade_default",
+        "output":  "industrialupgrade:itemdust/diamond_dust",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "minecraft:diamond",
+                                "count":  1
+                            }
+                        ]
+    },
+    {
+        "group":  "data_naturesaura_pe_custom_conversions_naturesaura_default",
+        "output":  "naturesaura:aura_bottle",
+        "count":  1,
+        "ingredients":  [
+                            {
+                                "type":  "item",
+                                "id":  "naturesaura:bottle_two_the_rebottling",
+                                "count":  1
+                            }
+                        ]
+    }
+]
