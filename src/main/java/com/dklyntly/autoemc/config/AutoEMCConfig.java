@@ -94,6 +94,8 @@ public class AutoEMCConfig {
         public final ModConfigSpec.LongValue maxGeneratedEmc;
         public final ModConfigSpec.BooleanValue treatDamageableIngredientsAsTools;
         public final ModConfigSpec.BooleanValue readGenericMachineRecipes;
+        public final ModConfigSpec.BooleanValue useAutoEmcMachineMappers;
+        public final ModConfigSpec.BooleanValue skipItemGeneratingRecipeTypes;
         public final ModConfigSpec.BooleanValue logAddedItems;
         public final ModConfigSpec.BooleanValue alwaysRescan;
         public final ModConfigSpec.BooleanValue reloadProjectEAfterWrite;
@@ -284,6 +286,17 @@ public class AutoEMCConfig {
                     .comment("Read machine recipes from mods that AutoEMC has no special support for, using their recipe JSON",
                             "(ingredients + result). Molds, blueprints and other reusable parts are not counted.")
                     .define("readGenericMachineRecipes", true);
+
+            useAutoEmcMachineMappers = builder
+                    .comment("Run AutoEMC's own machine mappers (Oritech, AdvancedAE, ExtendedAE, Powah, Create and Modern",
+                            "Industrialization addons, Aether, Integrated Dynamics and more). They read each recipe with its own",
+                            "serializer, including fluids, and leave recipes a bundled ProjectE Integration mapper already handles.")
+                    .define("useAutoEmcMachineMappers", true);
+
+            skipItemGeneratingRecipeTypes = builder
+                    .comment("Never price items through recipe types that make items from nothing or undo crafting",
+                            "(Botany Pots, Hostile Neural Networks, Reliquary alkahestry, uncrafting, salvaging, laser drills).")
+                    .define("skipItemGeneratingRecipeTypes", true);
 
             minimumUsableRecipesBeforeFallback = builder
                     .comment("Safety guard: if fewer recipes than this load, normal fallback does not run.",

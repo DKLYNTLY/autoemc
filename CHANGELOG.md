@@ -9,6 +9,23 @@ The whole value calculation was rewritten. Every version now uses the same engin
   128, marble 32, infused wood 32, lithium ingot 312, inert crystal 8). As before, each recipe is captured on its
   own, so a mapper that breaks against a newer mod version (the cause of ProjectE Integration's "all EMC wiped"
   reports with Create 6.0.8, Psi and Ice and Fire CE) only skips that recipe.
+- **1.21.1: new machine mappers for ATM10 tech and magic mods.** AutoEMC now reads these recipe types itself,
+  with fluids, multiple inputs and chance outputs: Oritech (11 machines), AdvancedAE reaction chamber,
+  ExtendedAE circuit cutter and crystal assembler, Powah energizing orb, Just Dire Things goo and paxel,
+  The Aether altar and freezer, Integrated Dynamics squeezer and drying basin, Mekanism: More Machine,
+  Productive Bees centrifuge and bottler, Productive Trees sawmill, Create Crafts & Additions, Create: Dragons
+  Plus, Create: Enchantment Industry, Extended Industrialization, Industrialization Overdrive, Forbidden and
+  Arcanus clibano, Theurgy (8 types), Iron's Spells alchemist cauldron, Apothic Enchanting infusion, Neo Vitae,
+  Roots Classic, Railcraft Reborn, Ad Astra, Extreme Reactors, Productive Metalworks, XyCraft Machines,
+  FramedBlocks, Cataclysm, More Red and Silent Gear alloys. Create and Modern Industrialization recipe types
+  that ProjectE Integration's mappers skip (or cannot load, as with Create 6.0.8+) are read the same way.
+  Fluids with a bucket are worth their bucket minus an empty bucket. These mappers also run when the real
+  ProjectE Integration mod is installed. Turn them off with `useAutoEmcMachineMappers`.
+- **1.21.1: machines that make items from nothing are never used for prices.** Botany Pots, Hostile Neural
+  Networks, laser drills, bee hives and breeding, ore taps, salvaging, uncrafting and alkahestry would
+  otherwise make their outputs nearly free (`skipItemGeneratingRecipeTypes`).
+- **1.21.1: Ice and Fire CE is mapped once.** Ice and Fire CE ships its own ProjectE mapper, so the bundled
+  ProjectE Integration copy no longer runs next to it.
 - **Narrower baseline tags win.** When an item matches several baseline tags, the most specific one is used
   (`#c:crops/rice=1` over `#c:crops=16`); equally specific tags still take the higher value.
 

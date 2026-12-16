@@ -26,14 +26,24 @@ public final class IntegrationBridge {
     private IntegrationBridge() {}
 
     public static Batch collect(MinecraftServer server) {
-        if (ModList.get().isLoaded("projecteintegration") || !AutoEMCConfig.COMMON.useMapperFramework.get())
-            return new Batch(List.of(), Map.of(), Map.of("companion", "deferred to installed ProjectE Integration"), Set.of(), Set.of());
-        IntegrationArchive archive = new IntegrationArchive();
+        if (!AutoEMCConfig.COMMON.useMapperFramework.get())
+            return new Batch(List.of(), Map.of(), Map.of("mappers", "disabled by useMapperFramework"), Set.of(), Set.of());
+        boolean companion = ModList.get().isLoaded("projecteintegration");
         Capture capture = new Capture(server);
         Capture.sequence = 0;
         Map<String, String> coverage = new TreeMap<>();
         Set<String> handled = new HashSet<>();
         Set<String> rejectedOutputs = new HashSet<>();
+        if (companion) {
+            // ProjectE Integration's own mappers already run inside ProjectE; only AutoEMC's extra mappers run here.
+            coverage.put("companion", "bundled mappers deferred to installed ProjectE Integration");
+            NSSFake.setCurrentNamespace("autoemc_831");
+            try { MachineMappers.collect(server, capture, handled, coverage, true); }
+            finally { NSSFake.resetNamespace(); }
+            coverage.forEach((name, status) -> AutoEMC.LOGGER.info("Integration coverage {}: {}", name, status));
+            return new Batch(List.copyOf(capture.conversions), Map.copyOf(capture.nodes), coverage, Set.copyOf(handled), Set.of());
+        }
+        IntegrationArchive archive = new IntegrationArchive();
         // Namespace and mapper ids keep their 8.3.1-era names so stored ownership records stay valid.
         NSSFake.setCurrentNamespace("autoemc_831");
         try {
@@ -41,6 +51,11 @@ public final class IntegrationBridge {
                 String className = descriptor.className();
                 if (descriptor.requiredMods().stream().anyMatch(mod -> !ModList.get().isLoaded(mod))) {
                     coverage.put(className, "target mod absent"); continue;
+                }
+                String nativeMapper = NativeProjectESupport.nativeMapperFor(className);
+                if (nativeMapper != null) {
+                    // Running both copies is what wiped every EMC value in ATM10 with ProjectE Integration installed.
+                    coverage.put(className, "skipped: the mod registers its own ProjectE mapper " + nativeMapper); continue;
                 }
                 int count = 0, failures = 0;
                 try {
@@ -109,6 +124,7 @@ public final class IntegrationBridge {
                     } catch (RuntimeException error) { coverage.put(path, "unavailable: " + error.getMessage()); diagnostic(path, error); }
                 });
             }
+            MachineMappers.collect(server, capture, handled, coverage, false);
         } finally { NSSFake.resetNamespace(); }
         coverage.forEach((name, status) -> AutoEMC.LOGGER.info("Integration coverage {}: {}", name, status));
         return new Batch(List.copyOf(capture.conversions), Map.copyOf(capture.nodes), coverage, Set.copyOf(handled), Set.copyOf(rejectedOutputs));
